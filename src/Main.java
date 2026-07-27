@@ -1,10 +1,10 @@
 import datastructures.ListJos;
+import datastructures.StringJos;
 
 public class Main {
     public static void main(String[] args) {
 
-        ListJos jos = new ListJos();
-
-        jos.printList();
+        StringJos stringJos = new StringJos();
+        stringJos.printStringBuilder();
     }
 }
