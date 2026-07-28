@@ -1,14 +1,14 @@
-import datastructures.BubbleSortJos;
+import datastructures.SelectSortJos;
 
 public class Main {
     public static void main(String[] args) {
 
-        int[] arr = BubbleSortJos.inputArray();
-        System.out.print("Array before sorting by Insert Sort: ");
-        BubbleSortJos.printArray(arr);
-        BubbleSortJos.sort(arr);
+        int[] arr = SelectSortJos.inputArray();
+        System.out.print("Array before sorting by Select Sort: ");
+        SelectSortJos.printArray(arr);
+        SelectSortJos.sort(arr);
         System.out.println();
-        System.out.print("Array after sorting by Insert Sort: ");
-        BubbleSortJos.printArray(arr);
+        System.out.print("Array after sorting by Select Sort: ");
+        SelectSortJos.printArray(arr);
     }
 }
