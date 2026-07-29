@@ -1,14 +1,14 @@
-import datastructures.SelectSortJos;
+import datastructures.InsertSortJos;
 
 public class Main {
     public static void main(String[] args) {
 
-        int[] arr = SelectSortJos.inputArray();
+        int[] arr = InsertSortJos.inputArray();
         System.out.print("Array before sorting by Select Sort: ");
-        SelectSortJos.printArray(arr);
-        SelectSortJos.sort(arr);
+        InsertSortJos.printArray(arr);
+        InsertSortJos.sort(arr);
         System.out.println();
         System.out.print("Array after sorting by Select Sort: ");
-        SelectSortJos.printArray(arr);
+        InsertSortJos.printArray(arr);
     }
 }
