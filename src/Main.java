@@ -1,21 +1,29 @@
+import DesignPattern.AppConfig;
+import DesignPattern.ServiceFactory;
+import DesignPattern.UserService;
 import ReflectionAnnotation.DependencyInjector;
 import ReflectionAnnotation.User;
 
 public class Main {
     public static void main(String[] args) {
 
-        // 1. Khởi tạo đối tượng User bình thường
-        User user = new ReflectionAnnotation.User();
+        System.out.println("=== 1. KIỂM TRA SINGLETON PATTERN ===");
+        AppConfig config1 = AppConfig.getInstance();
+        AppConfig config2 = AppConfig.getInstance();
 
-        // Kiểm tra ban đầu: Biến greeting chưa được gán giá trị nên sẽ bằng null
-        System.out.println("Trước khi Inject: " + user.getGreeting()); // Output: null
+        System.out.println("Tên ứng dụng: " + config1.getAppName());
 
-        System.out.println("--------------------------------------------------");
+        // Kiểm tra xem 2 biến có trỏ cùng vào 1 ô nhớ trên RAM không
+        System.out.println("config1 và config2 có cùng ô nhớ? " + (config1 == config2));
+        // Output: true (Chắc chắn là 1 đối tượng duy nhất)
 
-        // 2. Đưa đối tượng User vào khung tiêm dữ liệu (DependencyInjector)
-        DependencyInjector.inject(user);
 
-        // 3. Kiểm tra lại: Biến greeting đã tự động được nạp giá trị từ Annotation!
-        System.out.println("Sau khi Inject : " + user.getGreeting()); // Output: Hello World từ Reflection!
+        System.out.println("\n=== 2. KIỂM TRA PROXY PATTERN (AOP & TRANSACTION) ===");
+
+        // Lấy UserService ra từ Factory (đã được tự động bọc Proxy)
+        UserService userService = ServiceFactory.getUserService();
+
+        // Gọi hàm bình thường như không có chuyện gì xảy ra!
+        userService.createUser("nguyen_van_an");
     }
 }
